@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Background Changer</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Segoe UI, sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    transition:0.5s ease;
+    background:#1e3c72;
+}
+
+.container{
+    width:400px;
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(10px);
+    padding:30px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,0.3);
+    color:white;
+}
+
+h2{
+    margin-bottom:20px;
+}
+
+button{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+    border:none;
+    border-radius:10px;
+    font-size:14px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+.random{
+    background:#00c6ff;
+    color:white;
+}
+
+.gradient{
+    background:#ff7eb3;
+    color:white;
+}
+
+.image{
+    background:#43cea2;
+    color:white;
+}
+
+.copy{
+    background:#ff5f5f;
+    color:white;
+}
+
+input[type="color"]{
+    width:100%;
+    height:45px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+#cssCode{
+    margin-top:15px;
+    font-size:12px;
+    word-wrap:break-word;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Background Changer</h2>
+
+    <button class="random" onclick="randomColor()">Random Color</button>
+    <button class="gradient" onclick="randomGradient()">Random Gradient</button>
+
+    <input type="color" onchange="pickColor(this.value)">
+
+    <button class="image" onclick="setImage()">Set Background Image</button>
+    <button class="copy" onclick="copyCSS()">Copy CSS Code</button>
+
+    <p id="cssCode"></p>
+</div>
+
+<script>
+let currentCSS = "";
+
+function randomColor(){
+    const color = "#" + Math.floor(Math.random()*16777215).toString(16);
+    document.body.style.background = color;
+    currentCSS = "background: " + color + ";";
+    document.getElementById("cssCode").innerText = currentCSS;
+}
+
+function randomGradient(){
+    const color1 = "#" + Math.floor(Math.random()*16777215).toString(16);
+    const color2 = "#" + Math.floor(Math.random()*16777215).toString(16);
+    const gradient = `linear-gradient(45deg, ${color1}, ${color2})`;
+    document.body.style.background = gradient;
+    currentCSS = "background: " + gradient + ";";
+    document.getElementById("cssCode").innerText = currentCSS;
+}
+
+function pickColor(color){
+    document.body.style.background = color;
+    currentCSS = "background: " + color + ";";
+    document.getElementById("cssCode").innerText = currentCSS;
+}
+
+function setImage(){
+    const imageURL = "https://picsum.photos/1600/900";
+    document.body.style.background = `url(${imageURL}) no-repeat center center fixed`;
+    document.body.style.backgroundSize = "cover";
+    currentCSS = "background: url(" + imageURL + ") no-repeat center center fixed; background-size: cover;";
+    document.getElementById("cssCode").innerText = currentCSS;
+}
+
+function copyCSS(){
+    navigator.clipboard.writeText(currentCSS);
+    alert("CSS Copied!");
+}
+</script>
+
+</body>
+</html>
